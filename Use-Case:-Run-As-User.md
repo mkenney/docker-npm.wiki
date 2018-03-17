@@ -23,7 +23,7 @@ To work with that, the `run-as-user` script was added that would read the `UID` 
 
 ## Iterations
 
-`TLDR;` for build tools to access private repositories, your SSH keys need to be added to the container and the user running commands must use your `UID` and `GID`.
+`TLDR;` for build tools to access private repositories, your SSH keys need to be added to the container and the user running commands must matching `UID` and `GID` values.
 
 Many of our build tools also needed to pull code from private repositories and we had standardized on pubilc key authentication for access. In order for that to work, `SSH` calls need to know your username or or everything would run with the username `dev`. The easiest solution is to add your username for the resource being accessed to an `~/.ssh/config` file and mount that file into the container at runtime. This had a side-effect though when the directory mounted into `/src` was not owned by the same user as the `ssh` keys which makes using them illegal.
 
