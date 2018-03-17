@@ -15,7 +15,7 @@ services:
         image: mkenney/npm
         volumes:
             - .:/src
-            - ~/.ssh:/home/dev/.ssh:ro
-            - ~/.ssh:/root/.ssh:ro
+            - ~/.ssh:/home/dev/.ssh:ro # Used in linux environments with a local Docker daemon running as root.
+            - ~/.ssh:/root/.ssh:ro     # Used in Docker for Mac (and I assume similar) environments.
         command: ["npm", "install"]
 ```
