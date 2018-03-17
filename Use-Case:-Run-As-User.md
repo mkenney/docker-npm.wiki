@@ -1,6 +1,6 @@
 # History
 
-`TLDR;` reasons... mostly around containers writing files to mounted volumes as `root` which is annoying. [Solution](#solution) is more interesting.
+#### `TLDR;` reasons... mostly around containers writing files to mounted volumes as `root` which is annoying. [Solution](#solution) is more interesting.
 
 Most of the issues my coworkers and I have run into are related to the [`/run-as-user`](https://github.com/mkenney/docker-scripts/blob/master/container/run-as-user) script used as the container entrypoint. Essentially, this script enables a process that executes to run as a specified `UID` and `GID` in the system. This was important in the beginning because all our development work was done in a Linux VM (RedHat) using Docker v1.3 with [`fig`](http://www.fig.sh/) and as an organization we were just learning about Docker and what it was and how it worked.
 
@@ -31,7 +31,7 @@ So, a new behavior was added to the `run-as-user` script that said if the `~/.ss
 
 ## Iterations
 
-`TLDR;` Docker for Mac introduced a situation that caused the script to fail to run commands as the image's `dev` user and would still execute as `root`. In that situation, file output permissions was a non-issue but SSH key access was, so your SSH keys need to be added to the `root` user account as well.
+`TLDR;` Docker for Mac introduced a situation that caused the script to fail to run commands as the image's `dev` user and would still execute as `root`. In that situation, file output permissions were a non-issue but SSH key access was, so your SSH keys need to be added to the `root` user account as well.
 
 There is one additional issue that came about with [Docker for Mac](https://www.docker.com/docker-mac) and trying to transition to local development. In that environment, externally containers run as the current OS user, but internally through the hypervisor those `UID` and `GID` values are translated to 0 so in the containers when when the `UID` and `GID` of a directory (either `/src` or `/home/dev/.ssh`), if those values match the values of the OS user running docker, the container recieves 0 as the values when `sudo` evaluates the `dev` user's `UID` and `GID` and runs as the actual `root` user instead of `dev`.
 
