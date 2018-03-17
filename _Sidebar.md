@@ -1,3 +1,3 @@
-##### `run-as-user` realted recipes
+###### `run-as-user` related recipes
 
 * [[Use-case description|Use-Case:-Run-As-User]]
