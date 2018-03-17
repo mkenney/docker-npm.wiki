@@ -1,6 +1,6 @@
 # History
 
-`TLDR;` reasons... [Solution](#solution) is more interesting.
+`TLDR;` reasons... mostly around containers writing files to mounted volumes as `root` which is annoying. [Solution](#solution) is more interesting.
 
 Most of the issues my coworkers and I have run into are related to the [`/run-as-user`](https://github.com/mkenney/docker-scripts/blob/master/container/run-as-user) script used as the container entrypoint. Essentially, this script enables a process that executes to run as a specified `UID` and `GID` in the system. This was important in the beginning because all our development work was done in a Linux VM (RedHat) using Docker v1.3 with [`fig`](http://www.fig.sh/) and as an organization we were just learning about Docker and what it was and how it worked.
 
