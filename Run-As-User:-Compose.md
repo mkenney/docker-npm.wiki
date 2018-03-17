@@ -5,14 +5,14 @@ version: '2'
 services:
     httpd:
         container_name: "http"
-        build:
-            context: .
-            dockerfile: Dockerfile
+        image: nginx
         volumes:
             - .:/var/www/html/
     npm:
         container_name: "http.npm"
-        image: mkenney/npm
+        image: mkenney/npm:node-8-alpine
+        stdin_open: true
+        tty: true
         volumes:
             - .:/src
 

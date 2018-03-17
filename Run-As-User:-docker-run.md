@@ -5,5 +5,5 @@ $ docker run --rm -it \
     -v $(pwd):/src:rw \
     -v $HOME/.ssh:/home/dev/.ssh:ro \
     -v $HOME/.ssh:/root/.ssh:ro \
-    mkenney/npm npm install
+    mkenney/npm:node-8-alpine npm install
 ```
