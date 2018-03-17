@@ -16,7 +16,7 @@ services:
         command: ["npm", "install"]
         environment:
             - PUID=1001
-            - GUID=1001
+            - PGID=1001
         volumes:
             - .:/src
 ```
