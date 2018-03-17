@@ -25,7 +25,7 @@ To work with that, the `run-as-user` script was added that would read the `UID` 
 /run-as-user npm install
 ```
 
-## Iterations
+## Public key authentication
 
 ##### `TLDR;`
 For build tools to access private repositories, your SSH keys need to be added to the container and the user running commands must use matching `UID` and `GID` values.
@@ -35,7 +35,7 @@ Many of our build tools also needed to pull code from private repositories and w
 
 So, a new behavior was added to the `run-as-user` script that said if the `~/.ssh` directory existed at `/home/dev/.ssh` and it was not owned by root, then the script would execute commands as the owner of that directory instead of `/src`. That solution is slightly odd in some cases and can be surprising so it's not ideal, but it works in most cases.
 
-## Iterations
+## Docker for Mac public key issues
 
 ##### `TLDR;`
 Docker for Mac introduced a situation that caused the script to fail to run commands as the image's `dev` user and would still execute as `root`. In that situation, file output permissions were a non-issue but SSH key access was, so your SSH keys need to be added to the `root` user account as well.
