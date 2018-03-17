@@ -17,5 +17,5 @@ services:
             - .:/src
             - ~/.ssh:/home/dev/.ssh:ro
             - ~/.ssh:/root/.ssh:ro
-        command: ["install"]
+        command: ["npm", "install"]
 ```
