@@ -13,6 +13,7 @@ services:
         image: mkenney/npm:node-8-alpine
         stdin_open: true
         tty: true
+        command: ["npm", "install"]
         volumes:
             - .:/src
 
@@ -22,5 +23,4 @@ services:
 
             # Used in Docker for Mac (and I assume similar) environments
             - ~/.ssh:/root/.ssh:ro
-        command: ["npm", "install"]
 ```
