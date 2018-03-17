@@ -12,7 +12,7 @@ For example, executing a `composer install` or similar would cause all `vendor/`
 
 Clearly the preferred solution is to write the files out as the current user, so my solution was to create a user in the image to perform that role for me and a script to bootstrap that user. So, a user and group named `dev` was added to the image.
 
-Because when the `dev` user is created it's assigned a `UID` and `GID` for the image and is unrelated to the host system, and because all of our `docker` daemons ran as `UID` 0 we ran all `docker` and `fig` (and later, `docker-compose`) commands with `sudo`, that wasn't sufficient to write files with unproblematic ownership. Often the files were written as a `UID`/`GID` that didn't exist on the host which had most of the same issues as writing them out as `root`.
+Because when the `dev` user is created it's assigned a `UID` and `GID` for the image and is unrelated to the host system, and because all of our `docker` daemons ran as `UID` 0 and so we would run all `docker` and `fig` (and later, `docker-compose`) commands with `sudo`, that wasn't sufficient to write files with unproblematic ownership. Often the files were written as a `UID`/`GID` that didn't exist on the host which had most of the same issues as writing them out as `root`.
 
 To work with that, the `run-as-user` script was added that would read the `UID` and `GID` values of the host directory that was volume mounted into the image (generally at the `/src` mountpoint) and then modify that `dev` user with those values via `usermod` and `groupmod`. And that script was set as the container `ENTRYPOINT` and any `docker run` arguments used were passed to the script resulting in a container command that looks something like
 ```
