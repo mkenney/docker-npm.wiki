@@ -18,7 +18,3 @@ To work with that, the `run-as-user` script was added that would read the `UID` 
 ```
 /run-as-user npm install
 ```
-
-Because in our `dev` environments the docker daemons run as `root` and in order to run docker commands without `sudo` we simply added our user to the `docker` group, we didn't have a good way to
-
-created this script was created
