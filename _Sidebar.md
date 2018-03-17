@@ -1,3 +1,3 @@
 #### `run-as-user`
 
-* [[Use-case description|Use-Case:-Run-As-User]]
+* [[Use-case|Use-Case:-Run-As-User]]
