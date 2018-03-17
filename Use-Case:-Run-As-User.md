@@ -18,3 +18,13 @@ To work with that, the `run-as-user` script was added that would read the `UID` 
 ```
 /run-as-user npm install
 ```
+
+## Iterations
+
+Many of our build tools also needed to pull code from private repositories and we had standardized on pubilc key authentication for access. In order for that to work, `SSH` calls need to know your username or or everything would run with the username `dev`. The easiest solution is to add your username for the resource being accessed to an `~/.ssh/config` file and mount that file into the container at runtime. This had a side-effect though when the directory mounted into `/src` was not owned by the same user as the `ssh` keys which makes using them illegal.
+
+So, a new behavior was added to the `run-as-user` script that said if the `~/.ssh` directory existed at `/home/dev/.ssh` and it was not owned by root, then the script would execute commands as the owner of that directory instead of `/src`. That solution is slightly odd in some cases and can be surprising so it's not ideal, but it works in most cases.
+
+There is one additional issue that came about with [Docker for Mac](https://www.docker.com/docker-mac) and trying to transition to local development. In that environment, externally containers run as the current OS user, but internally through the hypervisor those `UID` and `GID` values are translated to 0 so in the containers when when the `UID` and `GID` of a directory (either `/src` or `/home/dev/.ssh`), if those values match the values of the OS user running docker, the container recieves 0 as the values when `sudo` evaluates the `dev` user's `UID` and `GID` and runs as the actual `root` user instead of `dev`.
+
+Because of that, for the scripts to work in an OS X environment, the ssh keys need to be added to `root`'s home directory. Because we don't all work in the same environment (some using linux VMs, some running linux locally, some running on Macs locally, etc.) the solution has become to dual mount those files to both `/home/dev/.ssh` and `/root/.ssh`.
