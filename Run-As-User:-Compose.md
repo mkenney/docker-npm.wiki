@@ -1,0 +1,21 @@
+A simple `docker-compose` dev build solution for accessing private repositories that works for most use-cases. The important point is that the `~/.ssh` directory is mounted into both the `dev` and `root` user's home directories.
+
+```docker-compose
+version: '2'
+services:
+    httpd:
+        container_name: "http"
+        build:
+            context: .
+            dockerfile: Dockerfile
+        volumes:
+            - .:/var/www/html/
+    npm:
+        container_name: "http.npm"
+        image: mkenney/npm
+        volumes:
+            - .:/src
+            - ~/.ssh:/home/dev/.ssh:ro
+            - ~/.ssh:/root/.ssh:ro
+        command: ["install"]
+```
