@@ -1,4 +1,5 @@
 #### `run-as-user`
 
 * [[Use-case|Use-Case:-Run-As-User]]
-* [[docker-compose dev builds|Run-As-User:-Compose]]
+* [[docker-compose|Run-As-User:-Compose]]
+* [[docker run|Run-As-User:-docker-run]]
