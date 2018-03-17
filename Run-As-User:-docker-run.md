@@ -1,4 +1,4 @@
-A simple `docker run` solution for accessing private repositories that works for most use-cases.
+A simple `docker run` solution for accessing private repositories via public key authentication that works for most use-cases.
 
 ```
 $ docker run --rm -it \

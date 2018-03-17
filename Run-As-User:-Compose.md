@@ -1,4 +1,4 @@
-A simple `docker-compose` dev build solution for accessing private repositories that works for most use-cases. The important point is that the `~/.ssh` directory is mounted into both the `dev` and `root` user's home directories.
+A simple `docker-compose` dev build solution for accessing private repositories via public key authentication that works for most use-cases. The important point is that the `~/.ssh` directory is mounted into both the `dev` and `root` user's home directories.
 
 ```docker-compose
 version: '2'
