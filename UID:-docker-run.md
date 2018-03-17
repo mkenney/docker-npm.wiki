@@ -3,7 +3,7 @@ A simple `docker run` solution for specifying the `UID` and `GID` of the process
 ```
 $ docker run --rm -it \
     -v $(pwd):/src:rw \
-    -e PUID=1001 \
-    -e PGID=1001 \
+    -e "PUID=1001" \
+    -e "PGID=1001" \
     mkenney/npm:node-8-alpine npm install
 ````
