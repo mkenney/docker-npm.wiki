@@ -8,3 +8,7 @@ Public key access to private repositories
 Specify `UID` and `GID` values
 * [[docker-compose|UID:-Compose]]
 * [[docker run|UID:-docker-run]]
+#
+Override the `run-as-user` script entirely
+* [[docker-compose|Overide:-Compose]]
+* [[docker run|Overide:-docker-run]]
