@@ -13,7 +13,7 @@ For example, executing a `composer install` or similar would cause all `vendor/`
 # Solution
 
 ##### `TLDR;`
-A user account was created for commands to run as and that user is modified to have specified `UID` and `GID` values.
+A user account was created for commands to run as and that user is modified at runtime to use specified `UID` and `GID` values.
 
 #
 Clearly the preferred solution is to write the files out as the current user, so my solution was to create a user in the image to perform that role for me and a script to bootstrap that user. So, a user and group named `dev` was added to the image.
